@@ -1,4 +1,5 @@
 import { AppBar, Toolbar, Typography, Button, Box } from "@mui/material";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -11,17 +12,53 @@ const Navbar = () => {
       }}
     >
       <Toolbar sx={{ px: 8 }}>
-        <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 700 }}>
+
+        {/* Logo - Fit to content */}
+        <Typography
+          variant="h6"
+          component={Link}
+          to="/"
+          sx={{
+            fontWeight: 700,
+            textDecoration: "none",
+            color: "inherit",
+            display: "inline-block",
+          }}
+        >
           FitSync
         </Typography>
 
-        <Box>
-          <Button color="inherit">Features</Button>
-          <Button color="inherit">Pricing</Button>
-          <Button variant="contained" sx={{ ml: 2 }}>
-            Get Started
+        {/* Right Side Menu */}
+        <Box sx={{ ml: "auto" }}>
+          <Button color="inherit" component={Link} to="/features">
+            Features
+          </Button>
+          <Button color="inherit" component={Link} to="/pricing">
+            Pricing
+          </Button>
+          <Button
+            variant="outlined"
+            color="inherit"
+            component={Link}
+            to="/login"
+            sx={{ ml: 2 }}
+          >
+            Login
+          </Button>
+          <Button
+            variant="contained"
+            component={Link}
+            to="/register"
+            sx={{
+              ml: 2,
+              backgroundColor: "#1976d2",
+              "&:hover": { backgroundColor: "#1565c0" },
+            }}
+          >
+            Register
           </Button>
         </Box>
+
       </Toolbar>
     </AppBar>
   );

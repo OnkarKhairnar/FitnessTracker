@@ -130,29 +130,28 @@ export default function FeaturesSection() {
 
       {/* Modal */}
       <Dialog
-  open={open}
-  onClose={handleClose}
-  fullWidth
-  maxWidth="sm"
-  slotProps={{
-    paper: {
-      sx: {
-        bg: "rgba(255,255,255,0.05)",
-        backdropFilter: "blur(12px)",
-        border: "1px solid rgba(255,255,255,0.1)",
-        borderRadius: 3,
-        p: 3,
-      },
-    },
-  }}
->
-  <DialogTitle>{selectedFeature?.title}</DialogTitle>
-  <DialogContent>{selectedFeature?.desc}</DialogContent>
-  <DialogActions>
-    <Button onClick={handleClose}>Close</Button>
-  </DialogActions>
-</Dialog>
-
+        open={open}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="sm"
+        slotProps={{
+          paper: {
+            sx: {
+              bg: "rgba(255,255,255,0.05)",
+              backdropFilter: "blur(12px)",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: 3,
+              p: 3,
+            },
+          },
+        }}
+      >
+        <DialogTitle>{selectedFeature?.title}</DialogTitle>
+        <DialogContent>{selectedFeature?.desc}</DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }
