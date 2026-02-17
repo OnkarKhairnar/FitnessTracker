@@ -1,12 +1,14 @@
+import { Routes, Route } from "react-router-dom"
+import Navbar from "./components/Navbar"
+import Home from "./pages/Home"
 
-
-function App() {
+const App = () => {
   return (
     <>
-    <h1>Fitness Tracker App</h1>
-    <h3 className="text-3xl font-bold text-blue-500">
-      Tailwind Working 🚀
-    </h3>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
     </>
   )
 }
